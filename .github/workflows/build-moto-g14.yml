@@ -49,6 +49,9 @@ jobs:
       STRIP: "1"
       ANDROID_HOME: ${{ github.workspace }}/.android-sdk
       ANDROID_NDK_HOME: ${{ github.workspace }}/.android-sdk/ndk/29.0.14206865
+      # O runner ja traz ANDROID_NDK apontando para o NDK antigo (r27); env.sh
+      # prefere ANDROID_NDK, entao sobrescrevemos para usar o r29 recem-baixado.
+      ANDROID_NDK: ${{ github.workspace }}/.android-sdk/ndk/29.0.14206865
     steps:
       - name: Liberar disco do runner
         run: |
